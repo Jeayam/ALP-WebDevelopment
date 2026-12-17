@@ -1,0 +1,562 @@
+/*
+ * CeriaBelajar — CSS kustom, Dark Mode, Smart Scroll Bars, & Sistem Animasi Terpusat.
+ * Tema warna/tipografi/spacing dasar ada di resources/css/app.css (@theme Tailwind).
+ */
+
+/* Cross-document View Transitions untuk perpindahan halaman yang halus */
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root) {
+    animation: ceria-vt-out 170ms cubic-bezier(0.3, 0, 1, 1) both;
+}
+
+::view-transition-new(root) {
+    animation: ceria-vt-in 260ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+/* Ikon Material Symbols Outlined */
+.material-symbols-outlined {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    box-sizing: content-box;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+}
+
+/* Varian ikon terisi */
+.icon-fill {
+    font-variation-settings: 'FILL' 1;
+}
+
+/* Atribut hidden dipakai oleh script filter kartu */
+[hidden] {
+    display: none !important;
+}
+
+/* Kursor tombol */
+button:not(:disabled),
+[role='button']:not(:disabled) {
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   1. Dark Mode Penuh (Memetakan palet light-* ke dark-* secara otomatis)
+   ========================================================================== */
+html.dark {
+    color-scheme: dark;
+
+    --color-sunny-tint: #3a2f10;
+
+    --color-light-primary: #5846c8;
+    --color-light-on-primary: #ffffff;
+    --color-light-primary-container: #3d2c9e;
+    --color-light-on-primary-container: #e3dfff;
+
+    --color-light-secondary: #59c8c5;
+    --color-light-on-secondary: #003736;
+    --color-light-secondary-container: #0e4a49;
+    --color-light-on-secondary-container: #a2fcf8;
+
+    --color-light-tertiary: #ffb4a4;
+    --color-light-on-tertiary: #640c00;
+    --color-light-tertiary-container: #7c1c09;
+    --color-light-on-tertiary-container: #ffdad2;
+
+    --color-light-error: #ff897d;
+    --color-light-on-error: #690005;
+    --color-light-error-container: #93000a;
+    --color-light-on-error-container: #ffdad6;
+
+    --color-light-background: #141310;
+    --color-light-on-background: #ece8e1;
+    --color-light-surface: #181714;
+    --color-light-surface-dim: #141310;
+    --color-light-surface-bright: #3a3935;
+    --color-light-surface-container-lowest: #1f1e1a;
+    --color-light-surface-container-low: #262520;
+    --color-light-surface-container: #2d2c27;
+    --color-light-surface-container-high: #35342f;
+    --color-light-surface-container-highest: #3f3e39;
+    --color-light-on-surface: #ece8e1;
+    --color-light-surface-variant: #333043;
+    --color-light-on-surface-variant: #c9c4d6;
+    --color-light-outline: #928f9f;
+    --color-light-outline-variant: #4a4759;
+    --color-light-inverse-surface: #e6e2dc;
+    --color-light-inverse-on-surface: #31302d;
+    --color-light-inverse-primary: #c7bfff;
+}
+
+/* Kontras teks ungu & badge emas saat mode gelap aktif */
+html.dark .text-light-primary {
+    color: #c7bfff;
+}
+
+html.dark .border-light-primary {
+    border-color: #9f93ff;
+}
+
+html.dark .stroke-light-primary {
+    stroke: #9f93ff;
+}
+
+html.dark .bg-sunny-gold,
+html.dark .bg-sunny-gold span,
+html.dark .bg-sunny-gold .material-symbols-outlined {
+    color: #1c1c18;
+}
+
+html.dark .ceria-overlay {
+    background-color: rgba(5, 5, 8, 0.72);
+}
+
+/* ==========================================================================
+   2. Skala Ukuran Huruf dari Pengaturan Sidebar
+   ========================================================================== */
+html[data-font-scale='kecil'] {
+    --text-display-lg: 31px;
+    --text-display-lg--line-height: 37px;
+    --text-display-lg-mobile: 24px;
+    --text-display-lg-mobile--line-height: 30px;
+    --text-headline-lg: 20px;
+    --text-headline-lg--line-height: 26px;
+    --text-headline-md: 17.5px;
+    --text-headline-md--line-height: 23px;
+    --text-title-md: 14px;
+    --text-title-md--line-height: 19px;
+    --text-body-md: 13px;
+    --text-body-md--line-height: 20px;
+    --text-body-sm: 11.5px;
+    --text-body-sm--line-height: 17px;
+    --text-label-lg: 12.5px;
+    --text-label-lg--line-height: 18px;
+    --text-label-sm: 10.5px;
+    --text-label-sm--line-height: 14px;
+    --text-mono-sm: 11.5px;
+    --text-mono-sm--line-height: 16px;
+}
+
+html[data-font-scale='sedang'] {
+    --text-display-lg: 36px;
+    --text-display-lg--line-height: 42px;
+    --text-display-lg-mobile: 28px;
+    --text-display-lg-mobile--line-height: 34px;
+    --text-headline-lg: 24px;
+    --text-headline-lg--line-height: 30px;
+    --text-headline-md: 20px;
+    --text-headline-md--line-height: 26px;
+    --text-title-md: 16px;
+    --text-title-md--line-height: 22px;
+    --text-body-md: 15px;
+    --text-body-md--line-height: 24px;
+    --text-body-sm: 13px;
+    --text-body-sm--line-height: 20px;
+    --text-label-lg: 14px;
+    --text-label-lg--line-height: 20px;
+    --text-label-sm: 12px;
+    --text-label-sm--line-height: 16px;
+    --text-mono-sm: 13px;
+    --text-mono-sm--line-height: 18px;
+}
+
+html[data-font-scale='besar'] {
+    --text-display-lg: 42px;
+    --text-display-lg--line-height: 48px;
+    --text-display-lg-mobile: 33px;
+    --text-display-lg-mobile--line-height: 40px;
+    --text-headline-lg: 28px;
+    --text-headline-lg--line-height: 35px;
+    --text-headline-md: 24px;
+    --text-headline-md--line-height: 30px;
+    --text-title-md: 19.5px;
+    --text-title-md--line-height: 26px;
+    --text-body-md: 18.5px;
+    --text-body-md--line-height: 29px;
+    --text-body-sm: 16px;
+    --text-body-sm--line-height: 24px;
+    --text-label-lg: 17px;
+    --text-label-lg--line-height: 24px;
+    --text-label-sm: 14.5px;
+    --text-label-sm--line-height: 20px;
+    --text-mono-sm: 16px;
+    --text-mono-sm--line-height: 22px;
+}
+
+h1,
+h2,
+h3,
+p,
+span,
+input,
+label {
+    transition:
+        font-size 160ms ease-out,
+        line-height 160ms ease-out;
+}
+
+/* ==========================================================================
+   3. Panel Atas & Bawah Responsif Arah Scroll (Smart Top & Bottom Bars)
+   ========================================================================== */
+.ceria-top-bar {
+    transition:
+        transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 200ms ease-out,
+        background-color 200ms ease-out;
+}
+
+.ceria-top-bar.is-scrolled {
+    box-shadow: 0 6px 18px -10px rgba(0, 0, 0, 0.16);
+}
+
+.ceria-top-bar.is-hidden-top {
+    transform: translateY(-110%);
+}
+
+.ceria-bottom-dock {
+    transition:
+        transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 200ms ease-out;
+}
+
+.ceria-bottom-dock.is-hidden-bottom {
+    transform: translateY(150%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   4. Kalimat Cerita Interaktif (Tap-to-Highlight & Text Selection)
+   ========================================================================== */
+.reader-sentence-box {
+    cursor: pointer;
+    transition:
+        background-color 180ms ease-out,
+        border-color 180ms ease-out,
+        padding 180ms ease-out,
+        transform 160ms ease-out;
+}
+
+.reader-sentence-box:hover:not(.is-picked) {
+    background-color: var(--color-light-surface-container);
+}
+
+.reader-sentence-box.is-picked {
+    background-color: var(--color-sunny-tint);
+    border-style: dashed;
+    border-color: var(--color-light-primary);
+    padding: 16px;
+}
+
+.reader-sentence-box .sentence-visual-cta {
+    display: none;
+}
+
+.reader-sentence-box.is-picked .sentence-visual-cta {
+    display: inline-flex;
+    animation: ceria-pop-in 220ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+#readerStoryArea ::selection {
+    background-color: #ffb800;
+    color: #1c1c18;
+}
+
+/* ==========================================================================
+   5. Animasi Halaman & Micro-Interactions
+   ========================================================================== */
+@keyframes ceria-vt-out {
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.99);
+    }
+}
+
+@keyframes ceria-vt-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.99);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes ceria-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes ceria-pop-in {
+    0% {
+        opacity: 0;
+        transform: scale(0.92) translateY(8px);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(1.02) translateY(0);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes ceria-heart-pop {
+    0% {
+        transform: scale(1);
+    }
+    40% {
+        transform: scale(1.32);
+    }
+    70% {
+        transform: scale(0.9);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes ceria-sparkle-float {
+    0%,
+    100% {
+        transform: rotate(-12deg) scale(1);
+    }
+    50% {
+        transform: rotate(6deg) scale(1.1);
+    }
+}
+
+@keyframes ceria-page-slide-next {
+    from {
+        opacity: 0;
+        transform: translateX(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes ceria-page-slide-prev {
+    from {
+        opacity: 0;
+        transform: translateX(-18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.ceria-shell {
+    animation: ceria-vt-in 280ms cubic-bezier(0.2, 0, 0, 1) both;
+    transition:
+        opacity 160ms ease-out,
+        transform 160ms ease-out;
+}
+
+body.is-navigating .ceria-shell {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.99);
+}
+
+main > * {
+    animation: ceria-fade-up 340ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+main > *:nth-child(1) {
+    animation-delay: 35ms;
+}
+
+main > *:nth-child(2) {
+    animation-delay: 85ms;
+}
+
+main > *:nth-child(3) {
+    animation-delay: 135ms;
+}
+
+main > *:nth-child(4) {
+    animation-delay: 185ms;
+}
+
+main > *:nth-child(5) {
+    animation-delay: 235ms;
+}
+
+button,
+a[class*='rounded-full'],
+a[class*='rounded-xl'],
+.ceria-press {
+    transition:
+        transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1),
+        background-color 150ms ease-out,
+        border-color 150ms ease-out,
+        color 150ms ease-out,
+        box-shadow 160ms ease-out;
+    will-change: transform;
+}
+
+button:hover:not(:disabled),
+a[class*='rounded-full']:hover,
+.ceria-press:hover {
+    transform: translateY(-1px);
+}
+
+button:active:not(:disabled),
+a[class*='rounded-full']:active,
+a[class*='rounded-xl']:active,
+.ceria-press:active {
+    transform: scale(0.94) translateY(1px);
+}
+
+.like-btn.is-liked {
+    color: var(--color-light-error);
+    border-color: var(--color-light-error);
+}
+
+.like-btn.is-popping .like-icon {
+    animation: ceria-heart-pop 340ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.ceria-card-lift,
+.draft-card,
+.quiz-option {
+    transition:
+        transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+        border-color 160ms ease-out,
+        background-color 160ms ease-out,
+        box-shadow 200ms ease-out;
+}
+
+.ceria-card-lift:hover,
+.draft-card:hover,
+.quiz-option:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px -8px rgba(50, 24, 158, 0.22);
+}
+
+.ceria-card-lift:active,
+.draft-card:active,
+.quiz-option:active {
+    transform: scale(0.97);
+}
+
+.book-card-img {
+    transition: transform 320ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.ceria-card-lift:hover .book-card-img {
+    transform: scale(1.05);
+}
+
+.is-filter-entering {
+    animation: ceria-pop-in 260ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.is-just-selected {
+    animation: ceria-pop-in 240ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.reader-slide-next {
+    animation: ceria-page-slide-next 240ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.reader-slide-prev {
+    animation: ceria-page-slide-prev 240ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+/* ==========================================================================
+   6. Animasi Widget Overlay (Sidebar Drawer, Book Preview Modal, Visual Sheet)
+   ========================================================================== */
+.ceria-overlay {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+        opacity 220ms cubic-bezier(0.2, 0, 0, 1),
+        visibility 0ms linear 220ms;
+}
+
+.ceria-overlay[data-open='true'] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+        opacity 220ms cubic-bezier(0.2, 0, 0, 1),
+        visibility 0ms linear 0ms;
+}
+
+.ceria-drawer-panel {
+    transform: translateX(100%);
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ceria-overlay[data-open='true'] .ceria-drawer-panel {
+    transform: translateX(0);
+}
+
+.ceria-modal-panel {
+    transform: scale(0.86) translateY(16px);
+    opacity: 0;
+    transition:
+        transform 300ms cubic-bezier(0.34, 1.45, 0.64, 1),
+        opacity 200ms ease-out;
+}
+
+.ceria-overlay[data-open='true'] .ceria-modal-panel {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+
+.ceria-overlay[data-open='true'] [role='dialog'] > span[aria-hidden='true'] {
+    animation: ceria-sparkle-float 2.4s ease-in-out infinite;
+}
+
+.ceria-sheet-panel {
+    transform: translateY(100%);
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ceria-overlay[data-open='true'] .ceria-sheet-panel {
+    transform: translateY(0);
+}
+
+.ceria-overlay[data-open='true'] .ceria-stagger-1 {
+    animation: ceria-fade-up 320ms 90ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.ceria-overlay[data-open='true'] .ceria-stagger-2 {
+    animation: ceria-fade-up 320ms 170ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.ceria-overlay[data-open='true'] .ceria-stagger-3 {
+    animation: ceria-fade-up 320ms 250ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
